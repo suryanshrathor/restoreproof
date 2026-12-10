@@ -25,6 +25,8 @@ Selected files are read and hashed in the browser. A saved manifest contains rel
 
 With Node.js 22 or later, run `node --test` from the project directory. The GitHub Actions workflow runs a syntax check and the same tests on pushes to `main` and on pull requests.
 
+The verifier cards use a pointer-local spotlight adapted from React Bits for this static site. It respects reduced-motion settings and runs without a framework or a remote script. [Spotlight Card](https://reactbits.dev/components/spotlight-card) · [React Bits license notice](site/REACT-BITS-LICENSE.md)
+
 - [Codex lifecycle evidence](docs/CODEX-EVIDENCE.md)
 - [Submission form draft and demo script](docs/SUBMISSION.md)
 - [Project brief and acceptance checks](docs/PLAN.md)
