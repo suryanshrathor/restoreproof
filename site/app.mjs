@@ -1,3 +1,4 @@
+import "./spotlight.mjs";
 import { originalFiles, restoredFiles } from "./demo.mjs";
 import { compareFolders, createReport, fingerprintFolder, folderEntries, readManifest } from "./restoreproof.mjs";
 
@@ -5,6 +6,7 @@ const get = (id) => document.getElementById(id);
 const activity = get("activity");
 const error = get("error");
 const results = get("results");
+const filterButtons = Array.from(get("filters").querySelectorAll("button"));
 const restoreControls = [get("pick-restored"), get("empty-restore")];
 const controls = [get("demo"), get("pick-original"), get("pick-manifest"), ...restoreControls];
 let baseline;
@@ -59,15 +61,36 @@ function resetResult() {
   result = undefined;
   results.hidden = true;
   get("restore-status").textContent = "Ready to compare.";
+  get("restore-status").dataset.ready = "true";
 }
 
 function setBaseline(manifest, label) {
   baseline = manifest;
   const count = manifest.files.length;
   get("baseline-status").textContent = `${label} · ${count} ${count === 1 ? "file" : "files"}`;
+  get("baseline-status").dataset.ready = "true";
   get("save-manifest").hidden = false;
   get("manifest-note").hidden = false;
   resetResult();
+}
+
+function renderDifferences(filter) {
+  const files = filter === "all" ? result.differences : result.differences.filter(({ status }) => status === filter);
+  const rows = document.createDocumentFragment();
+  for (const { path, status } of files) {
+    const row = document.createElement("tr");
+    row.insertCell().textContent = path;
+    const badge = document.createElement("span");
+    badge.className = `status status-${status}`;
+    badge.textContent = status;
+    row.insertCell().append(badge);
+    rows.append(row);
+  }
+  get("differences").replaceChildren(rows);
+  get("difference-count").textContent = `${files.length} ${files.length === 1 ? "file" : "files"} shown.`;
+  for (const button of filterButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+  }
 }
 
 function showResult(restored, demo = false) {
@@ -84,18 +107,18 @@ function showResult(restored, demo = false) {
   for (const [status, count] of Object.entries(result.counts)) {
     get(`count-${status}`).textContent = String(count);
   }
-
-  const rows = document.createDocumentFragment();
-  for (const { path, status } of result.differences) {
-    const row = document.createElement("tr");
-    row.insertCell().textContent = path;
-    row.insertCell().textContent = status;
-    rows.append(row);
+  for (const button of filterButtons) {
+    button.disabled = result.counts[button.dataset.filter] === 0;
   }
-  get("differences").replaceChildren(rows);
+  renderDifferences("all");
   get("difference-panel").hidden = result.passed;
   results.hidden = false;
+  results.scrollIntoView({ block: "nearest", behavior: "instant" });
   get("result-title").focus({ preventScroll: true });
+}
+
+for (const button of filterButtons) {
+  button.addEventListener("click", () => renderDifferences(button.dataset.filter));
 }
 
 usePicker("pick-original", "original", async (files) => {
@@ -108,7 +131,7 @@ usePicker("pick-restored", "restored", async (files) => {
   resetResult();
   showResult(await scan(folderEntries(files), "Fingerprinting restored files"));
 });
-get("empty-restore").addEventListener("click", () => showResult({ files: [] }));
+get("empty-restore").addEventListener("click", () => runTask(() => showResult({ files: [] })));
 get("save-manifest").addEventListener("click", () => download("restoreproof-manifest.json", baseline));
 get("save-report").addEventListener("click", () => download("restoreproof-summary.json", createReport(result)));
 

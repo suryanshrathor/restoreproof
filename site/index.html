@@ -14,49 +14,69 @@
   <header class="site-header">
     <div class="frame header-inner">
       <a class="brand" href="./" aria-label="RestoreProof home"><span class="brand-mark" aria-hidden="true">✓</span> RestoreProof</a>
-      <span class="privacy"><span aria-hidden="true"></span> Files stay on this device</span>
+      <nav aria-label="Main navigation">
+        <a href="#workspace" class="nav-link">Verifier</a>
+        <a href="https://github.com/suryanshrathor/restoreproof" class="nav-link source-link">Source <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="privacy"><span aria-hidden="true"></span> On-device processing</span>
     </div>
   </header>
 
   <main class="frame">
     <section class="intro" aria-labelledby="intro-title">
       <div class="intro-copy">
-        <h1 id="intro-title">Did your backup<br class="desktop-break"> restore correctly?</h1>
-        <p>Save a fingerprint of your original folder. After restoring a backup, compare it against that fingerprint to see which files match, changed, or went missing.</p>
+        <h1 id="intro-title">Verify your<br> <span>backup restore.</span></h1>
+        <p>Compare a restored folder against a saved fingerprint. Find changed, missing, and extra files before relying on a backup.</p>
+        <div class="intro-actions">
+          <a href="#workspace" class="button button-primary">Start a restore check <span aria-hidden="true">↓</span></a>
+          <button type="button" id="demo" class="button button-outline"><span class="play-mark" aria-hidden="true"></span> Try a sample drill</button>
+        </div>
       </div>
-      <button type="button" id="demo" class="button button-outline">Try a sample drill <span aria-hidden="true">↗</span></button>
+      <div class="preview spotlight-card" data-spotlight>
+        <figure class="preview-window">
+          <figcaption><span class="preview-dot" aria-hidden="true"></span> Sample restore <span class="preview-hash">SHA-256</span></figcaption>
+          <ul aria-label="Example comparison">
+            <li><span class="file-mark" aria-hidden="true"></span><span>events/schedule.txt</span><span class="status status-matched">Matched</span></li>
+            <li><span class="file-mark" aria-hidden="true"></span><span>finance/budget.csv</span><span class="status status-changed">Changed</span></li>
+            <li><span class="file-mark" aria-hidden="true"></span><span>notes/contacts.txt</span><span class="status status-missing">Missing</span></li>
+          </ul>
+        </figure>
+      </div>
     </section>
 
-    <div class="workflow">
-      <section class="card" aria-labelledby="baseline-heading">
-        <span class="step" aria-hidden="true">01</span>
-        <h2 id="baseline-heading">Establish a baseline</h2>
-        <p>Fingerprint the original folder before a restore, or load a manifest you saved earlier.</p>
-        <div class="actions">
-          <button type="button" class="button button-dark" id="pick-original">Choose original folder</button>
-          <button type="button" class="button button-outline" id="pick-manifest">Load saved manifest</button>
-        </div>
-        <input type="file" id="original" webkitdirectory multiple hidden>
-        <input type="file" id="manifest" accept=".json,application/json" hidden>
-        <div class="card-footer">
-          <p id="baseline-status">No baseline loaded.</p>
-          <button type="button" id="save-manifest" class="text-button" hidden>Save manifest ↓</button>
-        </div>
-        <p id="manifest-note" class="helper" hidden>Manifest files contain relative paths, sizes and file fingerprints. Share them only with people you trust.</p>
-      </section>
+    <section class="workspace" id="workspace" aria-labelledby="workspace-title" tabindex="-1">
+      <h2 id="workspace-title">Restore workspace</h2>
+      <div class="workflow">
+        <section class="card spotlight-card" data-spotlight aria-labelledby="baseline-heading">
+          <div class="card-icon folder-mark" aria-hidden="true"></div>
+          <h3 id="baseline-heading">Establish a baseline</h3>
+          <p>Fingerprint a known-good folder, or load a manifest you saved earlier.</p>
+          <div class="actions">
+            <button type="button" class="button button-primary" id="pick-original">Choose original folder</button>
+            <button type="button" class="button button-outline" id="pick-manifest">Load saved manifest</button>
+          </div>
+          <input type="file" id="original" webkitdirectory multiple hidden>
+          <input type="file" id="manifest" accept=".json,application/json" hidden>
+          <div class="card-footer">
+            <p id="baseline-status" class="card-state" role="status">No baseline loaded</p>
+            <button type="button" id="save-manifest" class="text-button" hidden>Save manifest <span aria-hidden="true">↓</span></button>
+          </div>
+          <p id="manifest-note" class="helper" hidden>Manifests include relative paths, sizes and SHA-256 fingerprints.</p>
+        </section>
 
-      <section class="card" aria-labelledby="restore-heading">
-        <span class="step" aria-hidden="true">02</span>
-        <h2 id="restore-heading">Check the restored folder</h2>
-        <p>Choose the root of your restored copy. RestoreProof compares file paths and SHA-256 fingerprints.</p>
-        <div class="actions">
-          <button type="button" class="button button-dark" id="pick-restored" disabled>Choose restored folder</button>
-          <button type="button" class="button button-outline" id="empty-restore" disabled>Check as empty</button>
-        </div>
-        <input type="file" id="restored" webkitdirectory multiple hidden>
-        <div class="card-footer"><p id="restore-status">Waiting for a baseline.</p></div>
-      </section>
-    </div>
+        <section class="card spotlight-card" data-spotlight aria-labelledby="restore-heading">
+          <div class="card-icon compare-mark" aria-hidden="true">⇄</div>
+          <h3 id="restore-heading">Check the restored folder</h3>
+          <p>Choose the root of your restored copy to compare relative paths and file contents.</p>
+          <div class="actions">
+            <button type="button" class="button button-primary" id="pick-restored" disabled>Choose restored folder</button>
+            <button type="button" class="button button-outline" id="empty-restore" disabled>Check as empty</button>
+          </div>
+          <input type="file" id="restored" webkitdirectory multiple hidden>
+          <div class="card-footer"><p id="restore-status" class="card-state" role="status">Waiting for a baseline</p></div>
+        </section>
+      </div>
+    </section>
 
     <p id="activity" role="status" class="activity" hidden></p>
     <p id="error" role="alert" class="error" hidden></p>
@@ -71,22 +91,33 @@
         <button type="button" id="save-report" class="button button-outline">Download summary <span aria-hidden="true">↓</span></button>
       </div>
       <dl class="metrics" id="metrics">
-        <div><dt>Matched</dt><dd id="count-matched">0</dd></div>
-        <div><dt>Changed</dt><dd id="count-changed">0</dd></div>
-        <div><dt>Missing</dt><dd id="count-missing">0</dd></div>
-        <div><dt>Extra</dt><dd id="count-extra">0</dd></div>
+        <div class="metric metric-matched"><dt>Matched</dt><dd id="count-matched">0</dd></div>
+        <div class="metric metric-changed"><dt>Changed</dt><dd id="count-changed">0</dd></div>
+        <div class="metric metric-missing"><dt>Missing</dt><dd id="count-missing">0</dd></div>
+        <div class="metric metric-extra"><dt>Extra</dt><dd id="count-extra">0</dd></div>
       </dl>
-      <div id="difference-panel" class="table-panel" hidden>
-        <table>
-          <caption>Files to review</caption>
-          <thead><tr><th scope="col">Relative path</th><th scope="col">Status</th></tr></thead>
-          <tbody id="differences"></tbody>
-        </table>
+      <div id="difference-panel" class="difference-panel" hidden>
+        <div class="difference-header">
+          <h3 id="difference-title">Files to review</h3>
+          <div id="filters" class="filters" role="group" aria-label="Filter files to review">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="changed" aria-pressed="false">Changed</button>
+            <button type="button" data-filter="missing" aria-pressed="false">Missing</button>
+            <button type="button" data-filter="extra" aria-pressed="false">Extra</button>
+          </div>
+        </div>
+        <p id="difference-count" class="visually-hidden" role="status"></p>
+        <div class="table-panel" tabindex="0" role="region" aria-labelledby="difference-title">
+          <table aria-labelledby="difference-title">
+            <thead><tr><th scope="col">Relative path</th><th scope="col">Status</th></tr></thead>
+            <tbody id="differences"></tbody>
+          </table>
+        </div>
       </div>
       <p class="helper">The downloaded summary contains counts and the outcome. File names and fingerprints stay out of the summary.</p>
     </section>
   </main>
 
-  <footer class="frame footer"><span>RestoreProof</span><span>Paths and file contents are checked. Permissions, timestamps and empty folders are outside the check.</span></footer>
+  <footer class="frame footer"><span>RestoreProof</span><span>Checks file paths and contents. Excludes permissions, timestamps and empty directories.</span></footer>
 </body>
 </html>
