@@ -1,9 +1,13 @@
 import "./spotlight.mjs";
 import { originalFiles, restoredFiles } from "./demo.mjs";
+import { clearResultMotion, revealResultMotion } from "./motion.mjs";
 import { compareFolders, createReport, fingerprintFolder, folderEntries, readManifest } from "./restoreproof.mjs";
 
 const get = (id) => document.getElementById(id);
 const activity = get("activity");
+const activityLabel = get("activity-label");
+const activityCount = get("activity-count");
+const activityProgress = get("activity-progress");
 const error = get("error");
 const results = get("results");
 const filterButtons = Array.from(get("filters").querySelectorAll("button"));
@@ -22,14 +26,20 @@ function download(filename, value) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function progress(message) {
-  activity.hidden = false;
-  activity.textContent = message;
+function updateProgress(done, total) {
+  const count = `${done} of ${total} ${total === 1 ? "file" : "files"}`;
+  activityCount.textContent = count;
+  activityProgress.setAttribute("aria-valuenow", String(done));
+  activityProgress.setAttribute("aria-valuetext", count);
+  activityProgress.style.setProperty("--progress", String(total ? done / total : 0));
 }
 
 async function scan(entries, label) {
-  progress(`${label} · ${entries.length} files`);
-  return fingerprintFolder(entries, (done, total) => progress(`${label} · ${done} of ${total} files`));
+  activityLabel.textContent = label;
+  activityProgress.setAttribute("aria-valuemax", String(entries.length || 1));
+  updateProgress(0, entries.length);
+  activity.hidden = false;
+  return fingerprintFolder(entries, updateProgress);
 }
 
 async function runTask(task) {
@@ -58,6 +68,7 @@ function usePicker(buttonId, inputId, handleFiles) {
 }
 
 function resetResult() {
+  clearResultMotion();
   result = undefined;
   results.hidden = true;
   get("restore-status").textContent = "Ready to compare.";
@@ -115,6 +126,7 @@ function showResult(restored, demo = false) {
   results.hidden = false;
   results.scrollIntoView({ block: "nearest", behavior: "instant" });
   get("result-title").focus({ preventScroll: true });
+  revealResultMotion(results, !result.passed);
 }
 
 for (const button of filterButtons) {

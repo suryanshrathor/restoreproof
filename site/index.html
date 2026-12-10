@@ -8,6 +8,7 @@
   <title>RestoreProof · Backup restore checks</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/gsap-3.15.1.min.js"></script>
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
@@ -78,7 +79,15 @@
       </div>
     </section>
 
-    <p id="activity" role="status" class="activity" hidden></p>
+    <div id="activity" class="activity" hidden>
+      <div class="activity-header">
+        <p id="activity-label" role="status"></p>
+        <span id="activity-count" aria-hidden="true"></span>
+      </div>
+      <div id="activity-progress" class="activity-track" role="progressbar" aria-labelledby="activity-label" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+        <span aria-hidden="true"></span>
+      </div>
+    </div>
     <p id="error" role="alert" class="error" hidden></p>
 
     <section class="card results" id="results" aria-labelledby="result-title" hidden>
