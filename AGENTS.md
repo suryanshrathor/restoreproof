@@ -1,6 +1,6 @@
 # Working on RestoreProof
 
-RestoreProof is a dependency-free static site. `site/restoreproof.mjs` owns the manifest, hashing and comparison logic. `site/app.mjs` binds that logic to the browser controls. `test/restoreproof.test.mjs` exercises the project with synthetic data.
+RestoreProof is a static site with no build step. `site/restoreproof.mjs` owns the manifest, hashing and comparison logic. `site/app.mjs` binds that logic to the browser controls. `site/motion.mjs` uses the local GSAP build for optional entrance and results motion. `test/restoreproof.test.mjs` exercises the project with synthetic data.
 
 - Run `node --test` from the repository root before proposing a change. Use Node.js 22 or later.
 - Serve `site/` over localhost or HTTPS. Try the sample drill and confirm the displayed statuses after changing the browser interface.

@@ -1,6 +1,6 @@
 # RestoreProof
 
-RestoreProof checks whether a restored folder matches a saved fingerprint of the original. It uses SHA-256 to find changes even when files have the same size. It runs in the browser with zero runtime dependencies and processes files on the device.
+RestoreProof checks whether a restored folder matches a saved fingerprint of the original. It uses SHA-256 to find changes even when files have the same size. It runs from a static server with no package installation and processes files on the device.
 
 ## Run the release
 
@@ -26,6 +26,8 @@ Selected files are read and hashed in the browser. A saved manifest contains rel
 With Node.js 22 or later, run `node --test` from the project directory. The GitHub Actions workflow runs a syntax check and the same tests on pushes to `main` and on pull requests.
 
 The verifier cards use a pointer-local spotlight adapted from React Bits for this static site. It respects reduced-motion settings and runs without a framework or a remote script. [Spotlight Card](https://reactbits.dev/components/spotlight-card) · [React Bits license notice](site/REACT-BITS-LICENSE.md)
+
+RestoreProof includes the official GSAP 3.15.1 browser build for the intro and results. The timelines use transforms and opacity, and `gsap.matchMedia()` disables them when reduced motion is enabled. [GSAP standard license](https://gsap.com/standard-license/) · [GSAP skills](https://github.com/greensock/gsap-skills)
 
 - [Codex lifecycle evidence](docs/CODEX-EVIDENCE.md)
 - [Submission form draft and demo script](docs/SUBMISSION.md)
