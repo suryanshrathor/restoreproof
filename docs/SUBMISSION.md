@@ -22,15 +22,15 @@ I used Codex to turn the problem into acceptance checks, implement the manifest 
 
 ### Repository
 
-Enter the verified public GitHub URL for RestoreProof.
+[Public GitHub repository](https://github.com/suryanshrathor/restoreproof)
 
 ### Runnable release
 
-Attach the RestoreProof source ZIP or use its public release link. Extract it and follow the [README](../README.md#run-the-release). A live URL is optional when supplying the runnable release.
+Download the ZIP from the release, extract it, and follow the setup instructions. [Runnable v1.0.0 release](https://github.com/suryanshrathor/restoreproof/releases/tag/v1.0.0) · [Setup instructions](../README.md#run-the-release)
 
 ### Codex evidence
 
-Attach or link the [lifecycle evidence pack](CODEX-EVIDENCE.md). Use the [sample screenshot](sample-drill.png) as visual evidence.
+Use the lifecycle pack and screenshot as submission evidence. [Codex evidence pack](https://github.com/suryanshrathor/restoreproof/blob/main/docs/CODEX-EVIDENCE.md) · [Sample screenshot](sample-drill.png)
 
 ### Timeline
 

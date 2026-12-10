@@ -12,8 +12,8 @@ The project began on 10 December 2026. The challenge workshop date is pending pa
 | Test | Ran nine Node tests and a Chromium browser smoke test. The browser check covered folder selection, saved manifest reload, matching and empty restores, invalid manifest handling, summary export and a 375 px layout. | [Test suite](../test/restoreproof.test.mjs) · [Chrome screenshot](sample-drill.png) |
 | Review | Checked the exported summary for paths and hashes, rejected malformed manifest entries, checked same-size edits and watched the browser request log for external requests. The sample and file-picker flows made zero external requests during the smoke test. | [Manifest and report logic](../site/restoreproof.mjs) · [Browser content policy](../site/index.html) |
 | Document | Wrote project setup, a reproducible demo, a submission draft and repository instructions for future Codex sessions. | [README](../README.md) · [AGENTS.md](../AGENTS.md) · [Submission draft](SUBMISSION.md) |
-| Ship | Prepared the runnable source release. Verified it using a local static server with the sample drill. | [Release setup](../README.md#run-the-release) · [Sample drill screenshot](sample-drill.png) |
-| Automate | Added GitHub Actions checks for syntax and the Node test suite. Ran the same commands locally. | [Checks workflow](../.github/workflows/checks.yml) |
+| Ship | Published version 1.0.0 with a downloadable source ZIP. Verified the release locally with the sample drill. | [Public release](https://github.com/suryanshrathor/restoreproof/releases/tag/v1.0.0) · [Release setup](../README.md#run-the-release) · [Sample drill screenshot](sample-drill.png) |
+| Automate | Added GitHub Actions checks for syntax and the Node test suite. Both checks passed on GitHub and locally. | [Checks workflow](../.github/workflows/checks.yml) · [Passing GitHub Actions run](https://github.com/suryanshrathor/restoreproof/actions/runs/48498523640) |
 
 ## Codex capabilities and models used
 
