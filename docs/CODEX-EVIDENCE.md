@@ -31,3 +31,7 @@ The project began on 10 December 2026. The challenge workshop date is pending pa
 - Chrome produced the four expected sample counts. A real synthetic folder uploaded through the browser picker passed after reloading its saved manifest. Checking an empty restore produced a missing-file result.
 - The downloaded summary contained only the report format, timestamp, outcome and counts.
 - The synthetic drill supplied the only file content used for the screenshot. Browser smoke fixtures and their downloaded manifests were generated in a temporary directory.
+
+## Post-submission updates
+
+The v1.1 design added a spotlight adapted from React Bits and filters for changed, missing and extra files. The v1.2 update used the GSAP Core, Timeline and Performance skills to sequence page and results motion. It also added a progress bar that counts completed file fingerprints. Browser checks covered live reduced-motion changes, accessible scan progress, folder selection, summary export and the verifier with GSAP unavailable. [React Bits Spotlight Card](https://reactbits.dev/components/spotlight-card) · [Official GSAP skills](https://github.com/greensock/gsap-skills)
